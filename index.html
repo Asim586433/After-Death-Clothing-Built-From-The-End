@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>After Death Clothing — Built From The End</title>
+  <!-- Google Fonts: Modern Bold Headings + Clean Body -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, h4, .nav-links a, .btn, .product-title, .section-header h2 {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .announcement {
+      background-color: #000000;
+      color: white;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+    .announcement a {
+      color: white;
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .header {
+      background: white;
+      border-bottom: 1px solid #eaeaea;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: white;
+    }
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      flex-wrap: wrap;
+    }
+    .logo h1 {
+      font-size: 1.8rem;
+      letter-spacing: -0.03em;
+      color: #000;
+    }
+    .logo p {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: #8B0000;
+      font-weight: 500;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #111;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #8B0000;
+    }
+    .header-icons {
+      display: flex;
+      gap: 20px;
+      font-size: 1.3rem;
+    }
+    .header-icons i {
+      cursor: pointer;
+    }
+    .mobile-menu-btn {
+      display: none;
+      font-size: 1.7rem;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background-color: #8B0000;
+      color: white;
+      border: none;
+      padding: 14px 32px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      display: inline-block;
+      text-decoration: none;
+      font-family: 'Poppins', sans-serif;
+      border-radius: 0px;
+    }
+    .btn-primary:hover {
+      background-color: #5a0000;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #000;
+      color: #000;
+      padding: 12px 28px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+      display: inline-block;
+    }
+    .btn-outline:hover {
+      background: #000;
+      color: white;
+    }
+    .hero {
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      color: white;
+      position: relative;
+      background-size: cover;
+      background-position: center 30%;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    .hero-content h2 {
+      font-size: 4rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+    .section {
+      padding: 80px 0;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-header h2 {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+    }
+    .section-header p {
+      color: #555;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 40px 24px;
+    }
+    .product-card {
+      text-align: center;
+      transition: transform 0.2s;
+      background: #fff;
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+    .product-img {
+      background: #f5f5f5;
+      height: 320px;
+      width: 100%;
+      object-fit: cover;
+      margin-bottom: 16px;
+      border-radius: 4px;
+    }
+    .product-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin: 12px 0 4px;
+    }
+    .price {
+      font-weight: 600;
+      color: #8B0000;
+      font-size: 1.1rem;
+    }
+    .variant-info {
+      font-size: 0.75rem;
+      color: #666;
+      margin-top: 6px;
+    }
+    .btn-sm {
+      background: #000;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      margin-top: 12px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-sm:hover {
+      background: #8B0000;
+    }
+    .about-short {
+      background-color: #fafafa;
+    }
+    .about-grid {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .about-text {
+      flex: 1;
+    }
+    .about-text h3 {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+    .about-text p {
+      margin-bottom: 24px;
+      color: #2c2c2c;
+      line-height: 1.5;
+    }
+    .about-image {
+      flex: 1;
+      height: 420px;
+      background-size: cover;
+      background-position: center;
+      border-radius: 8px;
+    }
+    .gallery-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .gallery-item {
+      aspect-ratio: 1 / 1;
+      background-size: cover;
+      background-position: center;
+      filter: grayscale(20%);
+      transition: 0.3s;
+      border-radius: 12px;
+    }
+    .gallery-item:hover {
+      filter: grayscale(0%);
+      transform: scale(1.02);
+    }
+    .email-signup {
+      background: #000000;
+      color: white;
+      text-align: center;
+    }
+    .email-box {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .email-box input {
+      flex: 1;
+      padding: 14px 18px;
+      border: none;
+      font-size: 1rem;
+      min-width: 220px;
+    }
+    .email-box button {
+      background: #8B0000;
+      border: none;
+      padding: 14px 28px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .footer {
+      background: #0a0a0a;
+      color: #ccc;
+      padding: 48px 0 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+    .footer-col a {
+      display: block;
+      color: #aaa;
+      text-decoration: none;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+    .social-icons i {
+      font-size: 1.5rem;
+      margin-right: 16px;
+      color: #ccc;
+      transition: color 0.2s;
+    }
+    .social-icons i:hover {
+      color: #8B0000;
+    }
+    .copyright {
+      text-align: center;
+      border-top: 1px solid #222;
+      padding-top: 28px;
+      font-size: 0.8rem;
+    }
+    @media (max-width: 900px) {
+      .nav-links, .header-icons {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .navbar {
+        justify-content: space-between;
+      }
+      .hero-content h2 {
+        font-size: 2.4rem;
+      }
+      .section {
+        padding: 50px 0;
+      }
+      .gallery-preview {
+        grid-template-columns: 1fr 1fr;
+      }
+      .about-grid {
+        flex-direction: column;
+      }
+    }
+    @media (max-width: 600px) {
+      .gallery-preview {
+        grid-template-columns: 1fr;
+      }
+      .product-grid {
+        gap: 24px;
+      }
+    }
+    .cart-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      z-index: 999;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="announcement">
+  ☠️ FREE SHIPPING ON ORDERS OVER $75 — <a href="#">Shop Now</a> ☠️
+</div>
+
+<header class="header">
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">
+        <h1>AFTER DEATH</h1>
+        <p>BUILT FROM THE END</p>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">Origins</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#shipping-returns">Shipping & Returns</a></li>
+      </ul>
+      <div class="header-icons">
+        <i class="fas fa-search"></i>
+        <i class="fas fa-user"></i>
+        <i class="fas fa-shopping-bag"></i>
+      </div>
+      <div class="mobile-menu-btn">
+        <i class="fas fa-bars"></i>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero Banner - "Built From The End" theme - dark apocalyptic streetwear vibe -->
+  <section class="hero" style="background-image: url('https://images.pexels.com/photos/1000445/pexels-photo-1000445.jpeg?auto=compress&cs=tinysrgb&w=1600'); background-size: cover; background-position: center 30%;">
+    <div class="container hero-content">
+      <h2>Built From The End</h2>
+      <p>Modern streetwear for the relentless. Premium fabrics, raw identity.</p>
+      <a href="#shop" class="btn-primary">Shop Now →</a>
+    </div>
+  </section>
+
+  <!-- Featured Products Section - Drop 01: Resurrection -->
+  <section id="shop" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Drop 01: Resurrection</h2>
+        <p>Limited pieces — oversized silhouettes, signature embroidery</p>
+      </div>
+      <div class="product-grid" id="product-grid-container"></div>
+    </div>
+  </section>
+
+  <!-- About the brand - "Origins" section with dark textile/craftsmanship image -->
+  <section id="about" class="about-short section">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-text">
+          <h3>Origins</h3>
+          <p>After Death Clothing was built on the idea that style outlives trends. We focus on heavyweight cottons, precise cuts, and a color palette that speaks to the underground. Every stitch represents resilience — wear the rebirth.</p>
+          <a href="#" class="btn-outline">Read our story →</a>
+        </div>
+        <div class="about-image" style="background-image: url('https://images.pexels.com/photos/6334092/pexels-photo-6334092.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Preview Section - "The Culture" - urban street style moments -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>The Culture</h2>
+        <p>Raw moments, urban geometry, and the After Death spirit</p>
+      </div>
+      <div class="gallery-preview">
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/3771832/pexels-photo-3771832.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/997409/pexels-photo-997409.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+        <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/1804387/pexels-photo-1804387.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Email Signup -->
+  <section class="email-signup section">
+    <div class="container">
+      <h2 style="color:white;">Subscribe to the Ashes</h2>
+      <p style="margin-bottom: 28px;">Get 10% off your first order. No spam, just exclusive drops.</p>
+      <div class="email-box">
+        <input type="email" placeholder="Your email address" id="newsEmail">
+        <button id="subscribeBtn">Subscribe</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="section" style="padding-bottom: 20px;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Contact Us</h2>
+        <p>Reach out — we reply within 24h.</p>
+      </div>
+      <div style="text-align: center; max-width: 500px; margin: 0 auto;">
+        <p><i class="fas fa-envelope"></i> support@afterdeathclothing.com</p>
+        <p><i class="fab fa-instagram"></i> @afterdeathclothing</p>
+        <div style="margin-top: 20px;">
+          <a href="#" style="color:#8B0000; text-decoration: underline;">Submit a message →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shipping & Returns -->
+  <section id="shipping-returns" class="section" style="background: #f9f9f9;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Shipping & Returns</h2>
+      </div>
+      <div style="max-width: 720px; margin: 0 auto; line-height: 1.6;">
+        <p><strong>Processing:</strong> 1-3 business days.<br>
+        <strong>Standard Shipping (3-5 days):</strong> $5.99<br>
+        <strong>Free Shipping:</strong> On orders over $75 USD<br>
+        <strong>International:</strong> $15.00 (7-14 days)<br>
+        <strong>Returns:</strong> 30-day policy for unworn items with tags. Contact support to initiate.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>After Death</h4>
+        <a href="#">Home</a>
+        <a href="#shop">Shop all</a>
+        <a href="#about">Origins</a>
+        <a href="#gallery">Gallery</a>
+      </div>
+      <div class="footer-col">
+        <h4>Support</h4>
+        <a href="#contact">Contact</a>
+        <a href="#shipping-returns">Shipping & Returns</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <div class="social-icons">
+          <i class="fab fa-instagram"></i>
+          <i class="fab fa-tiktok"></i>
+          <i class="fab fa-twitter"></i>
+          <i class="fab fa-youtube"></i>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      © 2025 AFTER DEATH CLOTHING — BUILT FROM THE END. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<div id="cartToast" class="cart-toast">✨ Added to cart (demo)</div>
+
+<script>
+  // Products with images that match each product heading/theme
+  const products = [
+    { 
+      id: 1, 
+      name: "After Death Oversized Black Hoodie", 
+      price: 59, 
+      description: "Premium oversized streetwear hoodie made for comfort and style. Embroidered logo.", 
+      variants: "S, M, L, XL", 
+      img: "https://images.pexels.com/photos/1081695/pexels-photo-1081695.jpeg?auto=compress&cs=tinysrgb&w=600" 
+    },
+    { 
+      id: 2, 
+      name: "After Death Graphic T Shirt", 
+      price: 35, 
+      description: "Soft cotton graphic t shirt with After Death print.", 
+      variants: "S, M, L, XL", 
+      img: "https://images.pexels.com/photos/1656684/pexels-photo-1656684.jpeg?auto=compress&cs=tinysrgb&w=600" 
+    },
+    { 
+      id: 3, 
+      name: "Black Hoodie (Essentials)", 
+      price: 49, 
+      description: "Minimalist essential hoodie. Pure black dye, relaxed fit.", 
+      variants: "S, M, L, XL", 
+      img: "https://images.pexels.com/photos/2732942/pexels-photo-2732942.jpeg?auto=compress&cs=tinysrgb&w=600" 
+    },
+    { 
+      id: 4, 
+      name: "White Hoodie (Essentials)", 
+      price: 49, 
+      description: "Clean silhouette with woven label. Premium cotton blend.", 
+      variants: "S, M, L, XL", 
+      img: "https://images.pexels.com/photos/3618026/pexels-photo-3618026.jpeg?auto=compress&cs=tinysrgb&w=600" 
+    },
+    { 
+      id: 5, 
+      name: "Oversized T-Shirt", 
+      price: 38, 
+      description: "Drop shoulder, relaxed fit. Washed effect.", 
+      variants: "S, M, L, XL", 
+      img: "https://images.pexels.com/photos/1124465/pexels-photo-1124465.jpeg?auto=compress&cs=tinysrgb&w=600" 
+    },
+    { 
+      id: 6, 
+      name: "Streetwear Cap", 
+      price: 28, 
+      description: "Structured 6-panel, adjustable strap.", 
+      variants: "One Size", 
+      img: "https://images.pexels.com/photos/3471423/pexels-photo-3471423.jpeg?auto=compress&cs=tinysrgb&w=600" 
+    },
+    { 
+      id: 7, 
+      name: "Black Joggers", 
+      price: 55, 
+      description: "Tapered leg, elastic cuffs, side zip pockets.", 
+      variants: "S, M, L, XL", 
+      img: "https://images.pexels.com/photos/4598272/pexels-photo-4598272.jpeg?auto=compress&cs=tinysrgb&w=600" 
+    },
+    { 
+      id: 8, 
+      name: "Streetwear Jacket", 
+      price: 89, 
+      description: "Lightweight bomber, water-resistant. Street essential.", 
+      variants: "S, M, L, XL", 
+      img: "https://images.pexels.com/photos/3998427/pexels-photo-3998427.jpeg?auto=compress&cs=tinysrgb&w=600" 
+    }
+  ];
+
+  function renderProducts() {
+    const container = document.getElementById('product-grid-container');
+    if (!container) return;
+    container.innerHTML = '';
+    products.forEach(prod => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <img class="product-img" src="${prod.img}" alt="${prod.name}" loading="lazy">
+        <div class="product-title">${prod.name}</div>
+        <div class="price">$${prod.price}.00 USD</div>
+        <div class="variant-info">${prod.variants}</div>
+        <div class="variant-info" style="font-size:0.7rem;">${prod.description.substring(0, 60)}${prod.description.length > 60 ? '…' : ''}</div>
+        <button class="btn-sm add-to-cart-demo" data-name="${prod.name}" data-price="${prod.price}">Add to Cart</button>
+      `;
+      container.appendChild(card);
+    });
+
+    document.querySelectorAll('.add-to-cart-demo').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const productName = btn.getAttribute('data-name');
+        showToast(`🖤 ${productName} added to cart (demo)`);
+      });
+    });
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('cartToast');
+    toast.textContent = msg;
+    toast.style.display = 'block';
+    setTimeout(() => {
+      toast.style.display = 'none';
+    }, 2000);
+  }
+
+  function attachProductDetails() {
+    const cards = document.querySelectorAll('.product-card');
+    cards.forEach((card, idx) => {
+      const titleDiv = card.querySelector('.product-title');
+      if (titleDiv) {
+        titleDiv.style.cursor = 'pointer';
+        titleDiv.addEventListener('click', () => {
+          const product = products[idx];
+          alert(`🛒 ${product.name}\nPrice: $${product.price}\nDescription: ${product.description}\nVariants: ${product.variants}\n\n(Full product page template ready — replace with actual PDP)`);
+        });
+      }
+    });
+  }
+
+  function setupMobileMenu() {
+    const mobileBtn = document.querySelector('.mobile-menu-btn');
+    if (mobileBtn) {
+      mobileBtn.addEventListener('click', () => {
+        alert('📱 Mobile menu: Home · Shop · Origins · Gallery · Contact · Shipping\n(fully responsive — drag & drop ready in Shopify)');
+      });
+    }
+  }
+
+  function smoothScroll() {
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href').substring(1);
+        if (targetId && targetId !== "") {
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            e.preventDefault();
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    });
+  }
+
+  function emailSignupDemo() {
+    const subscribeBtn = document.getElementById('subscribeBtn');
+    if (subscribeBtn) {
+      subscribeBtn.addEventListener('click', () => {
+        const input = document.getElementById('newsEmail');
+        if (input && input.value.trim() !== "") {
+          alert(`📧 Thanks for subscribing! 10% discount code: REBIRTH10 (demo)`);
+          input.value = "";
+        } else {
+          alert("Please enter an email address.");
+        }
+      });
+    }
+  }
+
+  function heroButtonLink() {
+    const heroBtn = document.querySelector('.hero .btn-primary');
+    if (heroBtn) {
+      heroBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth' });
+      });
+    }
+  }
+
+  function init() {
+    renderProducts();
+    setTimeout(() => {
+      attachProductDetails();
+    }, 100);
+    setupMobileMenu();
+    smoothScroll();
+    emailSignupDemo();
+    heroButtonLink();
+    
+    const storyBtn = document.querySelector('.about-text .btn-outline');
+    if(storyBtn) {
+      storyBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        alert("Origins: After Death Clothing — Built From The End. Full about page content ready in Shopify CMS.");
+      });
+    }
+  }
+  document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
