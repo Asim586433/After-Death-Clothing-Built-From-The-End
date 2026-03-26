@@ -3,395 +3,514 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>After Death Clothing — Built From The End</title>
-  <!-- Google Fonts: Modern Bold Headings + Clean Body -->
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>After Death Clothing — Built From The End | Futuristic Streetwear</title>
+  <!-- Google Fonts: Modern + Geometric -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Font Awesome 6 -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- GSAP for smooth animations -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <style>
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
+
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #FFFFFF;
-      color: #111111;
-      line-height: 1.4;
-      scroll-behavior: smooth;
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: #050505;
+      color: #ededed;
+      line-height: 1.5;
+      overflow-x: hidden;
     }
-    h1, h2, h3, h4, .nav-links a, .btn, .product-title, .section-header h2 {
-      font-family: 'Poppins', sans-serif;
+
+    h1, h2, h3, h4, .logo, .nav-links a, .btn, .product-title, .section-header h2 {
+      font-family: 'Syne', sans-serif;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
-    .container {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 24px;
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
     }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8B0000;
+      border-radius: 10px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+
+    /* Glassmorphism Base */
+    .glass {
+      background: rgba(10, 10, 10, 0.6);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(139, 0, 0, 0.3);
+      border-radius: 24px;
+    }
+
+    /* Announcement Bar */
     .announcement {
-      background-color: #000000;
+      background: linear-gradient(135deg, #8B0000, #4a0000);
       color: white;
       text-align: center;
-      padding: 10px 16px;
+      padding: 12px 16px;
       font-size: 13px;
       font-weight: 500;
-      letter-spacing: 0.5px;
+      letter-spacing: 1px;
+      position: relative;
+      z-index: 100;
     }
-    .announcement a {
-      color: white;
-      text-decoration: underline;
-      font-weight: 600;
-    }
+
+    /* Header - Glassmorphism Sticky */
     .header {
-      background: white;
-      border-bottom: 1px solid #eaeaea;
       position: sticky;
       top: 0;
-      z-index: 100;
-      background-color: white;
+      z-index: 1000;
+      background: rgba(5, 5, 5, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(139, 0, 0, 0.4);
     }
     .navbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 0;
+      padding: 20px 0;
       flex-wrap: wrap;
     }
     .logo h1 {
       font-size: 1.8rem;
-      letter-spacing: -0.03em;
-      color: #000;
+      background: linear-gradient(135deg, #fff, #8B0000);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
     }
     .logo p {
-      font-size: 0.7rem;
-      letter-spacing: 2px;
+      font-size: 0.65rem;
+      letter-spacing: 3px;
       color: #8B0000;
-      font-weight: 500;
+      font-weight: 400;
     }
     .nav-links {
       display: flex;
-      gap: 32px;
+      gap: 40px;
       list-style: none;
     }
     .nav-links a {
       text-decoration: none;
-      color: #111;
+      color: #ededed;
       font-weight: 600;
-      font-size: 0.95rem;
-      transition: color 0.2s;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+      position: relative;
     }
-    .nav-links a:hover {
-      color: #8B0000;
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #8B0000;
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover::after {
+      width: 100%;
     }
     .header-icons {
       display: flex;
-      gap: 20px;
-      font-size: 1.3rem;
+      gap: 24px;
+      font-size: 1.2rem;
     }
     .header-icons i {
       cursor: pointer;
+      transition: color 0.3s, transform 0.2s;
+    }
+    .header-icons i:hover {
+      color: #8B0000;
+      transform: scale(1.1);
     }
     .mobile-menu-btn {
       display: none;
       font-size: 1.7rem;
       cursor: pointer;
     }
+
+    /* Buttons - Futuristic */
     .btn-primary {
-      background-color: #8B0000;
+      background: linear-gradient(135deg, #8B0000, #5a0000);
       color: white;
       border: none;
-      padding: 14px 32px;
-      font-weight: 600;
+      padding: 16px 36px;
+      font-weight: 700;
       font-size: 1rem;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.3s ease;
       display: inline-block;
       text-decoration: none;
-      font-family: 'Poppins', sans-serif;
-      border-radius: 0px;
-    }
-    .btn-primary:hover {
-      background-color: #5a0000;
-    }
-    .btn-outline {
-      background: transparent;
-      border: 1.5px solid #000;
-      color: #000;
-      padding: 12px 28px;
-      text-decoration: none;
-      font-weight: 600;
-      transition: 0.2s;
-      display: inline-block;
-    }
-    .btn-outline:hover {
-      background: #000;
-      color: white;
-    }
-    .hero {
-      min-height: 85vh;
-      display: flex;
-      align-items: center;
-      text-align: center;
-      color: white;
+      font-family: 'Syne', sans-serif;
+      border-radius: 40px;
       position: relative;
-      background-size: cover;
-      background-position: center 30%;
+      overflow: hidden;
+      z-index: 1;
     }
-    .hero::before {
+    .btn-primary::before {
       content: '';
       position: absolute;
       top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(0,0,0,0.55);
-      z-index: 1;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+      z-index: -1;
+    }
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(139,0,0,0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid #8B0000;
+      color: #fff;
+      padding: 14px 32px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      display: inline-block;
+      border-radius: 40px;
+    }
+    .btn-outline:hover {
+      background: #8B0000;
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(139,0,0,0.3);
+    }
+
+    /* Hero - Futuristic Gradient */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      background: radial-gradient(circle at 20% 50%, rgba(139,0,0,0.15), transparent 70%);
     }
     .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 700px;
+      max-width: 800px;
       margin: 0 auto;
     }
     .hero-content h2 {
-      font-size: 4rem;
+      font-size: 5rem;
       line-height: 1.1;
-      margin-bottom: 1rem;
+      margin-bottom: 1.5rem;
+      background: linear-gradient(135deg, #fff, #8B0000, #fff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 3s linear infinite;
+    }
+    @keyframes shine {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
     }
     .hero-content p {
       font-size: 1.2rem;
       margin-bottom: 2rem;
-      opacity: 0.9;
+      opacity: 0.8;
     }
+
+    /* Section Styles */
     .section {
-      padding: 80px 0;
+      padding: 100px 0;
     }
     .section-header {
       text-align: center;
-      margin-bottom: 48px;
+      margin-bottom: 60px;
     }
     .section-header h2 {
-      font-size: 2.5rem;
-      margin-bottom: 12px;
+      font-size: 3rem;
+      margin-bottom: 16px;
+      position: relative;
+      display: inline-block;
     }
-    .section-header p {
-      color: #555;
-      max-width: 600px;
-      margin: 0 auto;
+    .section-header h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background: #8B0000;
+      border-radius: 3px;
     }
-    .product-grid {
+
+    /* Bento Grid Product Layout */
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 40px 24px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
     }
     .product-card {
+      background: rgba(15, 15, 15, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(139, 0, 0, 0.2);
+      border-radius: 28px;
+      padding: 20px;
       text-align: center;
-      transition: transform 0.2s;
-      background: #fff;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      overflow: hidden;
     }
     .product-card:hover {
-      transform: translateY(-5px);
+      transform: translateY(-10px) scale(1.02);
+      border-color: rgba(139, 0, 0, 0.6);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 20px rgba(139,0,0,0.3);
     }
     .product-img {
-      background: #f5f5f5;
-      height: 320px;
       width: 100%;
+      height: 320px;
       object-fit: cover;
-      margin-bottom: 16px;
-      border-radius: 4px;
+      border-radius: 20px;
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover .product-img {
+      transform: scale(1.05);
     }
     .product-title {
       font-weight: 700;
-      font-size: 1.1rem;
-      margin: 12px 0 4px;
+      font-size: 1.2rem;
+      margin: 18px 0 8px;
     }
     .price {
-      font-weight: 600;
+      font-weight: 700;
       color: #8B0000;
-      font-size: 1.1rem;
-    }
-    .variant-info {
-      font-size: 0.75rem;
-      color: #666;
-      margin-top: 6px;
+      font-size: 1.3rem;
     }
     .btn-sm {
-      background: #000;
-      color: white;
+      background: linear-gradient(135deg, #8B0000, #5a0000);
       border: none;
-      padding: 8px 20px;
-      margin-top: 12px;
-      font-size: 0.8rem;
-      font-weight: 500;
+      padding: 10px 28px;
+      margin-top: 16px;
+      border-radius: 40px;
+      color: white;
+      font-weight: 600;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.3s;
     }
     .btn-sm:hover {
-      background: #8B0000;
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(139,0,0,0.5);
     }
-    .about-short {
-      background-color: #fafafa;
-    }
-    .about-grid {
-      display: flex;
+
+    /* About Bento Section */
+    .about-bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
       align-items: center;
-      gap: 48px;
-      flex-wrap: wrap;
     }
     .about-text {
-      flex: 1;
+      background: rgba(15, 15, 15, 0.6);
+      backdrop-filter: blur(10px);
+      border-radius: 32px;
+      padding: 48px;
+      border: 1px solid rgba(139,0,0,0.3);
     }
     .about-text h3 {
-      font-size: 2rem;
-      margin-bottom: 16px;
-    }
-    .about-text p {
-      margin-bottom: 24px;
-      color: #2c2c2c;
-      line-height: 1.5;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
     }
     .about-image {
-      flex: 1;
-      height: 420px;
+      height: 500px;
+      border-radius: 32px;
       background-size: cover;
       background-position: center;
-      border-radius: 8px;
+      transition: transform 0.5s;
     }
-    .gallery-preview {
+    .about-image:hover {
+      transform: scale(1.02);
+    }
+
+    /* Gallery Bento Grid (3D style) */
+    .gallery-bento {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 24px;
     }
     .gallery-item {
       aspect-ratio: 1 / 1;
       background-size: cover;
       background-position: center;
-      filter: grayscale(20%);
-      transition: 0.3s;
-      border-radius: 12px;
+      border-radius: 28px;
+      transition: all 0.4s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    .gallery-item::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.7), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .gallery-item:hover::after {
+      opacity: 1;
     }
     .gallery-item:hover {
-      filter: grayscale(0%);
-      transform: scale(1.02);
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 30px rgba(0,0,0,0.5);
     }
+
+    /* Email Signup - Glassmorphism */
     .email-signup {
-      background: #000000;
-      color: white;
+      background: radial-gradient(circle at 70% 30%, rgba(139,0,0,0.2), transparent);
       text-align: center;
+      border-top: 1px solid rgba(139,0,0,0.3);
+      border-bottom: 1px solid rgba(139,0,0,0.3);
     }
     .email-box {
-      max-width: 500px;
+      max-width: 550px;
       margin: 0 auto;
       display: flex;
-      gap: 12px;
+      gap: 16px;
       flex-wrap: wrap;
       justify-content: center;
     }
     .email-box input {
       flex: 1;
-      padding: 14px 18px;
-      border: none;
+      padding: 16px 24px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(139,0,0,0.4);
+      border-radius: 60px;
       font-size: 1rem;
-      min-width: 220px;
-    }
-    .email-box button {
-      background: #8B0000;
-      border: none;
-      padding: 14px 28px;
       color: white;
-      font-weight: bold;
-      cursor: pointer;
+      backdrop-filter: blur(5px);
     }
+    .email-box input:focus {
+      outline: none;
+      border-color: #8B0000;
+    }
+
+    /* Footer */
     .footer {
-      background: #0a0a0a;
-      color: #ccc;
-      padding: 48px 0 24px;
+      background: #010101;
+      padding: 60px 0 30px;
+      border-top: 1px solid rgba(139,0,0,0.3);
     }
     .footer-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 40px;
-      margin-bottom: 40px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 50px;
+      margin-bottom: 50px;
     }
     .footer-col h4 {
-      color: white;
+      color: #8B0000;
       margin-bottom: 20px;
-      font-size: 1.1rem;
     }
     .footer-col a {
       display: block;
       color: #aaa;
       text-decoration: none;
       margin-bottom: 12px;
-      font-size: 0.9rem;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover {
+      color: #8B0000;
     }
     .social-icons i {
-      font-size: 1.5rem;
-      margin-right: 16px;
-      color: #ccc;
-      transition: color 0.2s;
+      font-size: 1.8rem;
+      margin-right: 20px;
+      transition: all 0.3s;
+      cursor: pointer;
     }
     .social-icons i:hover {
       color: #8B0000;
+      transform: translateY(-3px);
     }
     .copyright {
       text-align: center;
-      border-top: 1px solid #222;
-      padding-top: 28px;
+      border-top: 1px solid #1a1a1a;
+      padding-top: 30px;
       font-size: 0.8rem;
     }
-    @media (max-width: 900px) {
+
+    /* Micro-interactions */
+    .cart-toast {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: rgba(0,0,0,0.9);
+      backdrop-filter: blur(20px);
+      border: 1px solid #8B0000;
+      border-radius: 60px;
+      padding: 14px 28px;
+      z-index: 9999;
+      display: none;
+      animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 968px) {
       .nav-links, .header-icons {
         display: none;
       }
       .mobile-menu-btn {
         display: block;
       }
-      .navbar {
-        justify-content: space-between;
-      }
       .hero-content h2 {
-        font-size: 2.4rem;
+        font-size: 2.8rem;
       }
-      .section {
-        padding: 50px 0;
+      .about-bento {
+        grid-template-columns: 1fr;
       }
-      .gallery-preview {
+      .gallery-bento {
         grid-template-columns: 1fr 1fr;
       }
-      .about-grid {
-        flex-direction: column;
+      .container {
+        padding: 0 24px;
       }
     }
     @media (max-width: 600px) {
-      .gallery-preview {
+      .gallery-bento {
         grid-template-columns: 1fr;
       }
-      .product-grid {
-        gap: 24px;
+      .section {
+        padding: 60px 0;
       }
-    }
-    .cart-toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: #111;
-      color: white;
-      padding: 12px 24px;
-      border-radius: 40px;
-      font-size: 0.85rem;
-      z-index: 999;
-      display: none;
     }
   </style>
 </head>
 <body>
 
 <div class="announcement">
-  ☠️ FREE SHIPPING ON ORDERS OVER $75 — <a href="#">Shop Now</a> ☠️
+  ⚡ FREE SHIPPING ON ORDERS OVER $75 — LIMITED EDITION DROP ⚡
 </div>
 
 <header class="header">
@@ -402,12 +521,12 @@
         <p>BUILT FROM THE END</p>
       </div>
       <ul class="nav-links">
-        <li><a href="#">Home</a></li>
-        <li><a href="#shop">Shop</a></li>
-        <li><a href="#about">Origins</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li><a href="#shipping-returns">Shipping & Returns</a></li>
+        <li><a href="#">HOME</a></li>
+        <li><a href="#shop">SHOP</a></li>
+        <li><a href="#about">ORIGINS</a></li>
+        <li><a href="#gallery">GALLERY</a></li>
+        <li><a href="#contact">CONTACT</a></li>
+        <li><a href="#shipping-returns">RETURNS</a></li>
       </ul>
       <div class="header-icons">
         <i class="fas fa-search"></i>
@@ -422,48 +541,44 @@
 </header>
 
 <main>
-  <!-- Hero Banner - "Built From The End" theme - dark apocalyptic streetwear vibe -->
-  <section class="hero" style="background-image: url('https://images.pexels.com/photos/1000445/pexels-photo-1000445.jpeg?auto=compress&cs=tinysrgb&w=1600'); background-size: cover; background-position: center 30%;">
+  <section class="hero">
     <div class="container hero-content">
       <h2>Built From The End</h2>
-      <p>Modern streetwear for the relentless. Premium fabrics, raw identity.</p>
-      <a href="#shop" class="btn-primary">Shop Now →</a>
+      <p>Futuristic streetwear. Premium fabrics. Digital age rebellion.</p>
+      <a href="#shop" class="btn-primary">ENTER THE VOID →</a>
     </div>
   </section>
 
-  <!-- Featured Products Section - Drop 01: Resurrection -->
   <section id="shop" class="section">
     <div class="container">
       <div class="section-header">
-        <h2>Drop 01: Resurrection</h2>
-        <p>Limited pieces — oversized silhouettes, signature embroidery</p>
+        <h2>DROP 01: RESURRECTION</h2>
+        <p>Limited silhouettes — oversized, deconstructed, iconic</p>
       </div>
-      <div class="product-grid" id="product-grid-container"></div>
+      <div class="bento-grid" id="product-grid-container"></div>
     </div>
   </section>
 
-  <!-- About the brand - "Origins" section with dark textile/craftsmanship image -->
-  <section id="about" class="about-short section">
+  <section id="about" class="section">
     <div class="container">
-      <div class="about-grid">
-        <div class="about-text">
-          <h3>Origins</h3>
-          <p>After Death Clothing was built on the idea that style outlives trends. We focus on heavyweight cottons, precise cuts, and a color palette that speaks to the underground. Every stitch represents resilience — wear the rebirth.</p>
-          <a href="#" class="btn-outline">Read our story →</a>
+      <div class="about-bento">
+        <div class="about-text glass">
+          <h3>ORIGINS</h3>
+          <p style="font-size: 1.1rem; line-height: 1.6;">After Death Clothing was forged in the space between endings and beginnings. We don't follow trends — we define the aftermath. Heavyweight cottons, precise cuts, and a palette that speaks to the underground. Every stitch is a statement: <strong>wear the rebirth.</strong></p>
+          <a href="#" class="btn-outline" style="margin-top: 24px; display: inline-block;">DISCOVER THE MANIFESTO →</a>
         </div>
         <div class="about-image" style="background-image: url('https://images.pexels.com/photos/6334092/pexels-photo-6334092.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
       </div>
     </div>
   </section>
 
-  <!-- Gallery Preview Section - "The Culture" - urban street style moments -->
   <section id="gallery" class="section">
     <div class="container">
       <div class="section-header">
-        <h2>The Culture</h2>
-        <p>Raw moments, urban geometry, and the After Death spirit</p>
+        <h2>THE CULTURE</h2>
+        <p>Raw energy. Urban geometry. After Death mindset.</p>
       </div>
-      <div class="gallery-preview">
+      <div class="gallery-bento">
         <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/3771832/pexels-photo-3771832.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
         <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/997409/pexels-photo-997409.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
         <div class="gallery-item" style="background-image: url('https://images.pexels.com/photos/1804387/pexels-photo-1804387.jpeg?auto=compress&cs=tinysrgb&w=800');"></div>
@@ -471,47 +586,41 @@
     </div>
   </section>
 
-  <!-- Email Signup -->
   <section class="email-signup section">
     <div class="container">
-      <h2 style="color:white;">Subscribe to the Ashes</h2>
-      <p style="margin-bottom: 28px;">Get 10% off your first order. No spam, just exclusive drops.</p>
+      <h2 style="font-size: 2.5rem;">SUBSCRIBE TO THE ASHES</h2>
+      <p style="margin-bottom: 32px;">Get 10% off your first order + exclusive early access to drops.</p>
       <div class="email-box">
-        <input type="email" placeholder="Your email address" id="newsEmail">
-        <button id="subscribeBtn">Subscribe</button>
+        <input type="email" placeholder="your@email.com" id="newsEmail">
+        <button id="subscribeBtn" class="btn-primary" style="padding: 14px 32px;">SUBSCRIBE</button>
       </div>
     </div>
   </section>
 
-  <!-- Contact Section -->
-  <section id="contact" class="section" style="padding-bottom: 20px;">
+  <section id="contact" class="section" style="padding-bottom: 60px;">
     <div class="container">
       <div class="section-header">
-        <h2>Contact Us</h2>
+        <h2>CONTACT</h2>
         <p>Reach out — we reply within 24h.</p>
       </div>
-      <div style="text-align: center; max-width: 500px; margin: 0 auto;">
+      <div style="text-align: center;">
         <p><i class="fas fa-envelope"></i> support@afterdeathclothing.com</p>
         <p><i class="fab fa-instagram"></i> @afterdeathclothing</p>
-        <div style="margin-top: 20px;">
-          <a href="#" style="color:#8B0000; text-decoration: underline;">Submit a message →</a>
-        </div>
       </div>
     </div>
   </section>
 
-  <!-- Shipping & Returns -->
-  <section id="shipping-returns" class="section" style="background: #f9f9f9;">
+  <section id="shipping-returns" class="section" style="background: rgba(10,10,10,0.8);">
     <div class="container">
       <div class="section-header">
-        <h2>Shipping & Returns</h2>
+        <h2>SHIPPING & RETURNS</h2>
       </div>
-      <div style="max-width: 720px; margin: 0 auto; line-height: 1.6;">
-        <p><strong>Processing:</strong> 1-3 business days.<br>
-        <strong>Standard Shipping (3-5 days):</strong> $5.99<br>
-        <strong>Free Shipping:</strong> On orders over $75 USD<br>
-        <strong>International:</strong> $15.00 (7-14 days)<br>
-        <strong>Returns:</strong> 30-day policy for unworn items with tags. Contact support to initiate.</p>
+      <div style="max-width: 720px; margin: 0 auto; text-align: center;">
+        <p><strong>Processing:</strong> 1-3 business days</p>
+        <p><strong>Standard Shipping:</strong> $5.99 (3-5 days)</p>
+        <p><strong>Free Shipping:</strong> Orders over $75 USD</p>
+        <p><strong>International:</strong> $15.00 (7-14 days)</p>
+        <p><strong>Returns:</strong> 30-day policy — unworn with tags.</p>
       </div>
     </div>
   </section>
@@ -521,26 +630,26 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-col">
-        <h4>After Death</h4>
+        <h4>AFTER DEATH</h4>
         <a href="#">Home</a>
-        <a href="#shop">Shop all</a>
+        <a href="#shop">Shop</a>
         <a href="#about">Origins</a>
         <a href="#gallery">Gallery</a>
       </div>
       <div class="footer-col">
-        <h4>Support</h4>
+        <h4>SUPPORT</h4>
         <a href="#contact">Contact</a>
         <a href="#shipping-returns">Shipping & Returns</a>
         <a href="#">Privacy Policy</a>
-        <a href="#">Terms of Use</a>
+        <a href="#">Terms</a>
       </div>
       <div class="footer-col">
-        <h4>Connect</h4>
+        <h4>CONNECT</h4>
         <div class="social-icons">
           <i class="fab fa-instagram"></i>
           <i class="fab fa-tiktok"></i>
           <i class="fab fa-twitter"></i>
-          <i class="fab fa-youtube"></i>
+          <i class="fab fa-discord"></i>
         </div>
       </div>
     </div>
@@ -553,72 +662,17 @@
 <div id="cartToast" class="cart-toast">✨ Added to cart (demo)</div>
 
 <script>
-  // Products with images that match each product heading/theme
+  gsap.registerPlugin(ScrollTrigger);
+
   const products = [
-    { 
-      id: 1, 
-      name: "After Death Oversized Black Hoodie", 
-      price: 59, 
-      description: "Premium oversized streetwear hoodie made for comfort and style. Embroidered logo.", 
-      variants: "S, M, L, XL", 
-      img: "https://images.pexels.com/photos/1081695/pexels-photo-1081695.jpeg?auto=compress&cs=tinysrgb&w=600" 
-    },
-    { 
-      id: 2, 
-      name: "After Death Graphic T Shirt", 
-      price: 35, 
-      description: "Soft cotton graphic t shirt with After Death print.", 
-      variants: "S, M, L, XL", 
-      img: "https://images.pexels.com/photos/1656684/pexels-photo-1656684.jpeg?auto=compress&cs=tinysrgb&w=600" 
-    },
-    { 
-      id: 3, 
-      name: "Black Hoodie (Essentials)", 
-      price: 49, 
-      description: "Minimalist essential hoodie. Pure black dye, relaxed fit.", 
-      variants: "S, M, L, XL", 
-      img: "https://images.pexels.com/photos/2732942/pexels-photo-2732942.jpeg?auto=compress&cs=tinysrgb&w=600" 
-    },
-    { 
-      id: 4, 
-      name: "White Hoodie (Essentials)", 
-      price: 49, 
-      description: "Clean silhouette with woven label. Premium cotton blend.", 
-      variants: "S, M, L, XL", 
-      img: "https://images.pexels.com/photos/3618026/pexels-photo-3618026.jpeg?auto=compress&cs=tinysrgb&w=600" 
-    },
-    { 
-      id: 5, 
-      name: "Oversized T-Shirt", 
-      price: 38, 
-      description: "Drop shoulder, relaxed fit. Washed effect.", 
-      variants: "S, M, L, XL", 
-      img: "https://images.pexels.com/photos/1124465/pexels-photo-1124465.jpeg?auto=compress&cs=tinysrgb&w=600" 
-    },
-    { 
-      id: 6, 
-      name: "Streetwear Cap", 
-      price: 28, 
-      description: "Structured 6-panel, adjustable strap.", 
-      variants: "One Size", 
-      img: "https://images.pexels.com/photos/3471423/pexels-photo-3471423.jpeg?auto=compress&cs=tinysrgb&w=600" 
-    },
-    { 
-      id: 7, 
-      name: "Black Joggers", 
-      price: 55, 
-      description: "Tapered leg, elastic cuffs, side zip pockets.", 
-      variants: "S, M, L, XL", 
-      img: "https://images.pexels.com/photos/4598272/pexels-photo-4598272.jpeg?auto=compress&cs=tinysrgb&w=600" 
-    },
-    { 
-      id: 8, 
-      name: "Streetwear Jacket", 
-      price: 89, 
-      description: "Lightweight bomber, water-resistant. Street essential.", 
-      variants: "S, M, L, XL", 
-      img: "https://images.pexels.com/photos/3998427/pexels-photo-3998427.jpeg?auto=compress&cs=tinysrgb&w=600" 
-    }
+    { id: 1, name: "After Death Oversized Black Hoodie", price: 59, description: "Premium oversized streetwear hoodie. Embroidered logo.", variants: "S, M, L, XL", img: "https://images.pexels.com/photos/1081695/pexels-photo-1081695.jpeg?auto=compress&cs=tinysrgb&w=600" },
+    { id: 2, name: "After Death Graphic T Shirt", price: 35, description: "Soft cotton graphic tee with signature print.", variants: "S, M, L, XL", img: "https://images.pexels.com/photos/1656684/pexels-photo-1656684.jpeg?auto=compress&cs=tinysrgb&w=600" },
+    { id: 3, name: "Black Hoodie (Essentials)", price: 49, description: "Minimalist essential. Pure black dye.", variants: "S, M, L, XL", img: "https://images.pexels.com/photos/2732942/pexels-photo-2732942.jpeg?auto=compress&cs=tinysrgb&w=600" },
+    { id: 4, name: "White Hoodie (Essentials)", price: 49, description: "Clean silhouette, woven label.", variants: "S, M, L, XL", img: "https://images.pexels.com/photos/3618026/pexels-photo-3618026.jpeg?auto=compress&cs=tinysrgb&w=600" },
+    { id: 5, name: "Oversized T-Shirt", price: 38, description: "Drop shoulder, relaxed fit, washed effect.", variants: "S, M, L, XL", img: "https://images.pexels.com/photos/1124465/pexels-photo-1124465.jpeg?auto=compress&cs=tinysrgb&w=600" },
+    { id: 6, name: "Streetwear Cap", price: 28, description: "6-panel structured cap.", variants: "One Size", img: "https://images.pexels.com/photos/3471423/pexels-photo-3471423.jpeg?auto=compress&cs=tinysrgb&w=600" },
+    { id: 7, name: "Black Joggers", price: 55, description: "Tapered leg, elastic cuffs.", variants: "S, M, L, XL", img: "https://images.pexels.com/photos/4598272/pexels-photo-4598272.jpeg?auto=compress&cs=tinysrgb&w=600" },
+    { id: 8, name: "Streetwear Jacket", price: 89, description: "Lightweight bomber, water-resistant.", variants: "S, M, L, XL", img: "https://images.pexels.com/photos/3998427/pexels-photo-3998427.jpeg?auto=compress&cs=tinysrgb&w=600" }
   ];
 
   function renderProducts() {
@@ -631,19 +685,16 @@
       card.innerHTML = `
         <img class="product-img" src="${prod.img}" alt="${prod.name}" loading="lazy">
         <div class="product-title">${prod.name}</div>
-        <div class="price">$${prod.price}.00 USD</div>
-        <div class="variant-info">${prod.variants}</div>
-        <div class="variant-info" style="font-size:0.7rem;">${prod.description.substring(0, 60)}${prod.description.length > 60 ? '…' : ''}</div>
-        <button class="btn-sm add-to-cart-demo" data-name="${prod.name}" data-price="${prod.price}">Add to Cart</button>
+        <div class="price">$${prod.price}.00</div>
+        <div class="variant-info" style="font-size:0.75rem; color:#aaa;">${prod.variants}</div>
+        <button class="btn-sm add-to-cart" data-name="${prod.name}">ADD TO CART</button>
       `;
       container.appendChild(card);
     });
-
-    document.querySelectorAll('.add-to-cart-demo').forEach(btn => {
+    document.querySelectorAll('.add-to-cart').forEach(btn => {
       btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const productName = btn.getAttribute('data-name');
-        showToast(`🖤 ${productName} added to cart (demo)`);
+        const name = btn.getAttribute('data-name');
+        showToast(`⚡ ${name} added to cart`);
       });
     });
   }
@@ -657,17 +708,25 @@
     }, 2000);
   }
 
-  function attachProductDetails() {
-    const cards = document.querySelectorAll('.product-card');
-    cards.forEach((card, idx) => {
-      const titleDiv = card.querySelector('.product-title');
-      if (titleDiv) {
-        titleDiv.style.cursor = 'pointer';
-        titleDiv.addEventListener('click', () => {
-          const product = products[idx];
-          alert(`🛒 ${product.name}\nPrice: $${product.price}\nDescription: ${product.description}\nVariants: ${product.variants}\n\n(Full product page template ready — replace with actual PDP)`);
-        });
-      }
+  function initAnimations() {
+    gsap.from(".hero-content", {
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      ease: "power3.out"
+    });
+    gsap.utils.toArray(".product-card, .about-text, .gallery-item").forEach((el, i) => {
+      gsap.from(el, {
+        scrollTrigger: {
+          trigger: el,
+          start: "top 85%",
+          toggleActions: "play none none reverse"
+        },
+        opacity: 0,
+        y: 50,
+        duration: 0.8,
+        delay: i * 0.1
+      });
     });
   }
 
@@ -675,7 +734,7 @@
     const mobileBtn = document.querySelector('.mobile-menu-btn');
     if (mobileBtn) {
       mobileBtn.addEventListener('click', () => {
-        alert('📱 Mobile menu: Home · Shop · Origins · Gallery · Contact · Shipping\n(fully responsive — drag & drop ready in Shopify)');
+        alert('🌑 MENU: Home · Shop · Origins · Gallery · Contact · Returns\n(Fully responsive + glassmorphism UI)');
       });
     }
   }
@@ -695,22 +754,22 @@
     });
   }
 
-  function emailSignupDemo() {
-    const subscribeBtn = document.getElementById('subscribeBtn');
-    if (subscribeBtn) {
-      subscribeBtn.addEventListener('click', () => {
+  function emailSignup() {
+    const btn = document.getElementById('subscribeBtn');
+    if (btn) {
+      btn.addEventListener('click', () => {
         const input = document.getElementById('newsEmail');
-        if (input && input.value.trim() !== "") {
-          alert(`📧 Thanks for subscribing! 10% discount code: REBIRTH10 (demo)`);
-          input.value = "";
+        if (input.value.trim()) {
+          alert(`🔥 Welcome to the ashes. Code: REBIRTH10 applied.`);
+          input.value = '';
         } else {
-          alert("Please enter an email address.");
+          alert('Enter your email to transcend.');
         }
       });
     }
   }
 
-  function heroButtonLink() {
+  function heroButton() {
     const heroBtn = document.querySelector('.hero .btn-primary');
     if (heroBtn) {
       heroBtn.addEventListener('click', (e) => {
@@ -720,25 +779,12 @@
     }
   }
 
-  function init() {
-    renderProducts();
-    setTimeout(() => {
-      attachProductDetails();
-    }, 100);
-    setupMobileMenu();
-    smoothScroll();
-    emailSignupDemo();
-    heroButtonLink();
-    
-    const storyBtn = document.querySelector('.about-text .btn-outline');
-    if(storyBtn) {
-      storyBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        alert("Origins: After Death Clothing — Built From The End. Full about page content ready in Shopify CMS.");
-      });
-    }
-  }
-  document.addEventListener('DOMContentLoaded', init);
+  renderProducts();
+  initAnimations();
+  setupMobileMenu();
+  smoothScroll();
+  emailSignup();
+  heroButton();
 </script>
 </body>
 </html>
